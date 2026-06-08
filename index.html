@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tian Finance Manager</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<header>
+
+<h1>Tian Finance Manager</h1>
+
+<nav>
+
+<button onclick="scrollToSection('dashboard')">
+Dashboard
+</button>
+
+<button onclick="scrollToSection('tabungan')">
+Tabungan
+</button>
+
+<button onclick="scrollToSection('penjualan')">
+Penjualan
+</button>
+
+<button onclick="scrollToSection('rekap')">
+Rekap
+</button>
+
+</nav>
+
+</header>
+
+<section id="dashboard">
+
+<h2>Dashboard Keuangan</h2>
+
+<div class="summary-grid">
+
+<div class="card">
+<h3>Saldo Utama</h3>
+<p id="saldoUtamaText">Rp 0</p>
+</div>
+
+<div class="card">
+<h3>Saldo Toko</h3>
+<p id="saldoToko">Rp 0</p>
+</div>
+
+<div class="card">
+<h3>Total Pemasukan</h3>
+<p id="totalPemasukan">Rp 0</p>
+</div>
+
+<div class="card">
+<h3>Total Pengeluaran</h3>
+<p id="totalPengeluaran">Rp 0</p>
+</div>
+
+<div class="card">
+<h3>Total Tabungan</h3>
+<p id="totalTabunganDashboard">Rp 0</p>
+</div>
+
+<div class="card">
+<h3>Sisa Uang</h3>
+<p id="sisaUang">Rp 0</p>
+</div>
+
+</div>
+
+<div class="form-box">
+
+<h3>Tambah Pemasukan</h3>
+
+<input type="text" id="namaPemasukan" placeholder="Keterangan">
+
+<input type="number" id="jumlahPemasukan" placeholder="Nominal">
+
+<button id="tambahPemasukan">
+Tambah Pemasukan
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Tambah Pengeluaran</h3>
+
+<input type="text" id="namaPengeluaran" placeholder="Keterangan">
+
+<input type="number" id="jumlahPengeluaran" placeholder="Nominal">
+
+<button id="tambahPengeluaran">
+Tambah Pengeluaran
+</button>
+
+</div>
+
+<h3>Riwayat Pemasukan</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Keterangan</th>
+<th>Nominal</th>
+</tr>
+</thead>
+
+<tbody id="pemasukanTable"></tbody>
+
+</table>
+
+<h3>Riwayat Pengeluaran</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Keterangan</th>
+<th>Nominal</th>
+</tr>
+</thead>
+
+<tbody id="pengeluaranTable"></tbody>
+
+</table>
+
+<h3>Grafik Harian</h3>
+<canvas id="dailyChart"></canvas>
+
+<h3>Grafik Bulanan</h3>
+<canvas id="monthlyChart"></canvas>
+
+<h3>Grafik Tahunan</h3>
+<canvas id="yearlyChart"></canvas>
+
+</section>
+
+<section id="tabungan">
+
+<h2>Tabungan</h2>
+
+<div class="card">
+
+<h3>Total Tabungan</h3>
+
+<p id="totalTabungan">
+Rp 0
+</p>
+
+</div>
+
+<div class="form-box">
+
+<h3>Saldo Utama</h3>
+
+<input
+type="number"
+id="saldoUtamaInput"
+placeholder="Masukkan saldo utama"
+>
+
+<button id="simpanSaldoUtama">
+Simpan Saldo
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Target Tabungan</h3>
+
+<input
+type="number"
+id="targetTabungan"
+placeholder="Masukkan target"
+>
+
+<button id="simpanTarget">
+Simpan Target
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Tambah Tabungan</h3>
+
+<input
+type="number"
+id="tabungMasuk"
+placeholder="Nominal"
+>
+
+<button id="tambahTabungan">
+Tambah
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Tarik Tabungan</h3>
+
+<input
+type="number"
+id="tabungKeluar"
+placeholder="Nominal"
+>
+
+<button id="tarikTabungan">
+Tarik
+</button>
+
+</div>
+
+<div class="progress-bar">
+
+<div id="progressFill"></div>
+
+</div>
+
+<p id="progressText">
+0%
+</p>
+
+</section>
+
+<section id="penjualan">
+
+<h2>Penjualan</h2>
+
+<div class="summary-grid">
+
+<div class="card">
+<h3>Saldo FazzPay</h3>
+<p id="saldoFazzpay">Rp 0</p>
+</div>
+
+<div class="card">
+<h3>Saldo AgenPulsa</h3>
+<p id="saldoAgenPulsa">Rp 0</p>
+</div>
+
+<div class="card">
+<h3>Saldo PasarKuota</h3>
+<p id="saldoPasarKuota">Rp 0</p>
+</div>
+
+</div>
+
+<div class="form-box">
+
+<h3>Edit Saldo Provider</h3>
+
+<select id="editSaldoProvider">
+
+<option value="fazzpay">
+FazzPay
+</option>
+
+<option value="agenpulsa">
+AgenPulsa
+</option>
+
+<option value="pasarkuota">
+PasarKuota
+</option>
+
+</select>
+
+<input
+type="number"
+id="saldoBaru"
+placeholder="Saldo baru"
+>
+
+<button id="ubahSaldo">
+Simpan Saldo
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Penjualan Elektrik</h3>
+
+<select id="providerElektrik">
+
+<option value="agenpulsa">
+AgenPulsa
+</option>
+
+<option value="pasarkuota">
+PasarKuota
+</option>
+
+</select>
+
+<input type="text" id="namaElektrik" placeholder="Nama Produk">
+
+<input type="number" id="modalElektrik" placeholder="Harga Modal">
+
+<input type="number" id="jualElektrik" placeholder="Harga Jual">
+
+<input type="number" id="jumlahElektrik" placeholder="Jumlah">
+
+<button id="simpanElektrik">
+Simpan Elektrik
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Transfer / ACC</h3>
+
+<select id="providerTf">
+
+<option value="fazzpay">
+FazzPay
+</option>
+
+<option value="acc">
+ACC
+</option>
+
+</select>
+
+<input type="number" id="nominalTf" placeholder="Nominal">
+
+<input type="number" id="adminTf" placeholder="Admin">
+
+<button id="simpanTf">
+Simpan Transfer
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Voucher</h3>
+
+<input type="text" id="namaVoucher" placeholder="Nama Voucher">
+
+<input type="number" id="modalVoucher" placeholder="Modal">
+
+<input type="number" id="jualVoucher" placeholder="Jual">
+
+<input type="number" id="jumlahVoucher" placeholder="Jumlah">
+
+<button id="simpanVoucher">
+Simpan Voucher
+</button>
+
+</div>
+
+<div class="form-box">
+
+<h3>Es Teh</h3>
+
+<select id="jenisEs">
+
+<option value="kecil">
+Cup Kecil
+</option>
+
+<option value="besar">
+Cup Besar
+</option>
+
+</select>
+
+<input type="number" id="jumlahEs" placeholder="Jumlah Cup">
+
+<button id="simpanEs">
+Simpan Penjualan Es
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Profit Hari Ini</h3>
+
+<p id="profitHariIni">
+Rp 0
+</p>
+
+</div>
+
+<button id="tutupToko">
+Tutup Toko Hari Ini
+</button>
+
+<h3>Riwayat Penjualan Hari Ini</h3>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Tanggal</th>
+<th>Kategori</th>
+<th>Produk</th>
+<th>Modal</th>
+<th>Jual</th>
+<th>Jumlah</th>
+<th>Profit</th>
+</tr>
+
+</thead>
+
+<tbody id="penjualanTable"></tbody>
+
+</table>
+
+</section>
+
+<section id="rekap">
+
+<h2>Rekap Harian</h2>
+
+<button id="toggleRekap">
+Lihat / Sembunyikan Rekap
+</button>
+
+<div id="rekapContainer">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Tanggal</th>
+<th>Profit</th>
+</tr>
+
+</thead>
+
+<tbody id="rekapTable"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
